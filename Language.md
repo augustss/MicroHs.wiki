@@ -93,6 +93,21 @@ The following extensions are supported:
 * [UnicodeSyntax](https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/unicode_syntax.html#extension-UnicodeSyntax)
 * [ViewPatterns](https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/view_patterns.html#extension-ViewPatterns)
 
+## Records
+
+MicroHs implements the record dot extensions,
+so accessing a field `a` in record `r` is written `r.a`, as well as the usual `a r`.
+The former is overloaded and can access any `a` field, whereas the latter is the usual monomorphic field selector.
+Updating a field has the usual Haskell syntax `r{ a = e }`, but the type is overloaded so this can update the `a` field in any record.
+The typeclasses `HasField` and `SetField` capture this.
+`HasField "name" rec ty` expresses that the record type `rec` has a field `name` with type `ty` that can be extracted with `getField`.
+`SetField "name" rec ty` expresses that the record type `rec` has a field `name` with type `ty` that can be set with `setField`.
+
+Record updates can also update nested fields, e.g., `r{ a.b.c = e }`.  Note that this will not easily work in GHC, since GHC does not
+fully implement `OverloadedRecordUpdate`.  When GHC decides how to do it, MicroHs will follow suit.
+
+Note that record updates cannot change the type of polymorphic fields.
+
 # Standard library modules
 
 This table provides an overview of which standard library modules are report compliant.
