@@ -56,6 +56,27 @@ node out.js
 to compile and run the JavaScript.  The generated JavaScript file has some regular JavaScript,
 and also the WASM code embedded as a blob.  Running via JavaScript/WASM is almost as fast as running natively.
 
+# Interactive mode
+If no module name is given the compiler enters interactive mode.
+You can enter expressions to be evaluated, or top level definitions (including `import`).
+Simple line editing is available.
+
+All definitions are saved in the file `Interactive.hs` and all input
+lines as saved in `.mhsi`.  The latter file is read on startup so
+the command history is persisted.
+
+Available commands:
+
+* `:quit` Quit the interactive system
+* `:clear` Get back to start state
+* `:del STR` Delete all definitions that begin with `STR`
+* `:reload` Reload all modules
+* `:type EXPR` Show type of `EXPR`
+* `:kind TYPE` Show kind of `TYPE`
+* `:set FLAG` Set flag
+* `expr` Evaluate expression.
+* `defn` Add definition (can also be an `import`)
+
 # Environment variables
 * `MHSDIR` the directory where `lib/` and `src/` are expected to be.  Defaults to `./`.
 * `MHSCC` command use to compile C file to produce binaries.  Look at the source for more information.
