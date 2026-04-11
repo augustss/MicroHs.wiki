@@ -32,7 +32,7 @@ an integer tag and a tuple (Scott encoded) with all arguments.
 The runtime system knows how lists and booleans are encoded.
 
 # Using GMP for `Integer`
-The default implementation of the `Integer` type is written is Haskell and is quite slow.
+The default implementation of the `Integer` type is written in Haskell and is quite slow.
 It is possible to use the [GMP](https://gmplib.org/) library instead.
 To use GMP you need to uncomment the first few lines in the `Makefile`, and also
 modify the definition that directs the C compiler where to find GMP.
