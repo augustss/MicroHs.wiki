@@ -43,19 +43,6 @@ by an MD5 checksum for all the files in the cache.
 This can make compilation much faster since the compiler will not parse and typecheck a module if it is in the cache.
 Do **NOT** use `-C` when you are changing the compiler itself; if the cached data types change the compiler will probably just crash.
 
-# Targets
-The configuration file `targets.conf` (in the installation directory) defines how to compile for different targets.
-As distributed, it contains the targets `default` and `emscripten`.
-The first is the normal target to run on the host.
-The `emscripten` target uses `emcc` to generate JavaScript/WASM.
-If you have `emcc` and `node` installed you can do
-```
-mhs -temscripten Example -oout.js
-node out.js
-```
-to compile and run the JavaScript.  The generated JavaScript file has some regular JavaScript,
-and also the WASM code embedded as a blob.  Running via JavaScript/WASM is almost as fast as running natively.
-
 # Interactive mode
 If no module name is given the compiler enters interactive mode.
 You can enter expressions to be evaluated, or top level definitions (including `import`).
@@ -76,6 +63,34 @@ Available commands:
 * `:set FLAG` Set flag
 * `expr` Evaluate expression.
 * `defn` Add definition (can also be an `import`)
+
+
+# Bootstrapping
+The compiler can compile itself.  To replace `bin/mhs` with a new version,
+run `make bootstrap`.  This will recompile the compiler twice and compare
+the outputs to make sure the new compiler still works.
+
+## Bootstrapping with Hugs
+It is also possible to bootstrap MicroHs using Hugs.  That means that
+MicroHs can be built from scratch in the sense of [bootstrappable.org](https://bootstrappable.org/).
+To compile with Hugs you need [a slightly patched version of Hugs](https://github.com/augustss/hugs98-plus-Sep2006)
+and also the [hugs branch of MicroHs](https://github.com/augustss/MicroHs/tree/hugs).
+
+The patched version of Hugs is needed to work around undefined behavior with arithmetic overflow.
+Hugs provided by Linux distributions or other third party package managers may or may not work.
+
+# Targets
+The configuration file `targets.conf` (in the installation directory) defines how to compile for different targets.
+As distributed, it contains the targets `default` and `emscripten`.
+The first is the normal target to run on the host.
+The `emscripten` target uses `emcc` to generate JavaScript/WASM.
+If you have `emcc` and `node` installed you can do
+```
+mhs -temscripten Example -oout.js
+node out.js
+```
+to compile and run the JavaScript.  The generated JavaScript file has some regular JavaScript,
+and also the WASM code embedded as a blob.  Running via JavaScript/WASM is almost as fast as running natively.
 
 # Environment variables
 * `MHSDIR` the directory where `lib/` and `src/` are expected to be.  Defaults to `./`.
