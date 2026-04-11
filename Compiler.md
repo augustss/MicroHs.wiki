@@ -49,8 +49,7 @@ If no module name is given the compiler enters interactive mode.
 You can enter expressions to be evaluated, or top level definitions (including `import`).
 Simple line editing and TAB completion is available.
 
-All definitions are saved in the file `Interactive.hs` and all input
-lines as saved in `.mhsi`.  The latter file is read on startup so
+All input lines as saved in `~/.mhsi`.  This file is read on startup so
 the command history is persisted.
 
 Available commands:
@@ -63,6 +62,7 @@ Available commands:
 * `:kind TYPE` Show kind of `TYPE`
 * `:set [FLAG]` Set flag
 * `:edit [FILE]` edit a file or the last error location
+* `:save FILE` save all definitions to file
 * `:find NAME` go to the definition of NAME
 * `:! CMD` execute shell command
 * `:help` show help message
