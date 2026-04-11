@@ -64,6 +64,7 @@ Available commands:
 * `:edit [FILE]` edit a file or the last error location
 * `:save FILE` save all definitions to file
 * `:find NAME` go to the definition of NAME
+* `:main [ARGS]` run `main` with the given arguments
 * `:! CMD` execute shell command
 * `:help` show help message
 * `expr` Evaluate expression.
