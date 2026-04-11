@@ -75,7 +75,7 @@ The C code for the evaluator does not use any special features, and should be
 portable to many platforms.  It has mostly been tested with MacOS and Linux,
 and somewhat with Windows.
 
-The code has been tested on 64- and 32-bit little-endian platforms.
+The code has been tested on 64- and 32-bit little-endian platforms, and on 64-bit big-endian.
 
 The [`src/runtime/`](https://github.com/augustss/MicroHs/tree/master/src/runtime) directory contains configuration files for different platform.
 Use the appropriate `src/runtime/`*platform* directory.
