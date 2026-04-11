@@ -31,6 +31,15 @@ For types with few constructors (< 5) it uses Scott encoding, otherwise it is a 
 an integer tag and a tuple (Scott encoded) with all arguments.
 The runtime system knows how lists and booleans are encoded.
 
+# Using GMP for `Integer`
+The default implementation of the `Integer` type is written is Haskell and is quite slow.
+It is possible to use the [GMP](https://gmplib.org/) library instead.
+To use GMP you need to uncomment the first few lines in the `Makefile`, and also
+modify the definition that directs the C compiler where to find GMP.
+
+***NOTE*** To switch between using and not using GMP you need to do `make clean`.
+You might also need to do `make USECPPHS=cpphs bootstrapcpphs` if there are complaints.
+
 # FFI
 MicroHs supports calling C functions.
 When running the program directly (using `-r`) or when generating a `.comb` file, only the functions in the table built
