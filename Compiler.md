@@ -9,6 +9,7 @@ it will be the entry point to the program.
 * `-iDIR` append `DIR` to module search path
 * `-oFILE` output file.  If the `FILE` ends in `.comb` it will produce a textual combinator file.  If `FILE` ends in `.c` it will produce a C file with the combinators.  For all other `FILE` it will compile the combinators together with the runtime system to produce a regular executable.
 * `-r` run directly
+* `--interactive` enter interactive mode, even with module arguments
 * `-v` be more verbose, flag can be repeated
 * `-CW` write compilation cache to `.mhscache` at the end of compilation
 * `-CR` read compilation cache from `.mhscache` at the start of compilation
