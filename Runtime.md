@@ -20,6 +20,17 @@ the running program.
 For example, `bin/mhseval +RTS -H1M -v -RTS hello` runs `out.comb` and the program gets the argument `hello`,
 whereas the runtime system sets the heap to 1M cells and is verbose.
 
+# Types
+There are some primitive data types, e.g `Int`, `IO`, `Ptr`, and `Double`.
+These are known by the runtime system and various primitive operations work on them.
+The function type, `->`, is (of course) also built in.
+
+All other types are defined with the language.  They are converted to lambda terms using
+an encoding.
+For types with few constructors (< 5) it uses Scott encoding, otherwise it is a pair with
+an integer tag and a tuple (Scott encoded) with all arguments.
+The runtime system knows how lists and booleans are encoded.
+
 # FFI
 MicroHs supports calling C functions.
 When running the program directly (using `-r`) or when generating a `.comb` file, only the functions in the table built
