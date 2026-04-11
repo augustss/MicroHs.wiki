@@ -60,7 +60,11 @@ Available commands:
 * `:reload` Reload all modules
 * `:type EXPR` Show type of `EXPR`
 * `:kind TYPE` Show kind of `TYPE`
-* `:set FLAG` Set flag
+* `:set [FLAG]` Set flag
+* `:edit [FILE]` edit a file or the last error location
+* `:find NAME` go to the definition of NAME
+* `:! CMD` execute shell command
+* `:help` show help message
 * `expr` Evaluate expression.
 * `defn` Add definition (can also be an `import`)
 
