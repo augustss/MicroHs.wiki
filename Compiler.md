@@ -47,7 +47,7 @@ Do **NOT** use `-C` when you are changing the compiler itself; if the cached dat
 # Interactive mode
 If no module name is given the compiler enters interactive mode.
 You can enter expressions to be evaluated, or top level definitions (including `import`).
-Simple line editing is available.
+Simple line editing and TAB completion is available.
 
 All definitions are saved in the file `Interactive.hs` and all input
 lines as saved in `.mhsi`.  The latter file is read on startup so
